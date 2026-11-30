@@ -12,11 +12,47 @@ The application processes RGB images directly on the board, supports 12 selectab
 - **Performance instrumentation:** RISC-V control and status registers (CSRs) provide cycle counts, retired instructions, memory instructions, cache misses and pipeline stall statistics.
 - **Host-to-board image pipeline:** transfer raw RGB data to the board over JTAG, process it, and reconstruct a PNG on the host.
 
-## Filter demonstration
+## Project results — physical hardware demonstration
 
-![Expected grayscale transformation](examples/expected-grayscale.svg)
+These photographs were taken during testing of the actual DTEK-V image-processing project. They show images transferred to the board, transformed by the embedded C application, downloaded as raw RGB data and reconstructed as PNG files on the host computer.
 
-This synthetic illustration shows the expected behavior of the grayscale algorithm, not a hardware capture. Existing input images and an archived output are available in [examples/](examples/README.md). The archived output's exact source image and filter sequence are not recorded.
+### Before and after: outline / sketch effect
+
+![Processed Charizard image on the left and original color image on the right](charizard-outline-comparison.jpg)
+
+The processed image emphasizes contours and suppresses much of the original shading, producing a sketch-like appearance. Sobel edge detection highlights changes in pixel intensity; combining edge detection with other filters can produce artistic outlines.
+
+### Before and after: grayscale emboss
+
+![Embossed cat image on the left and original cat photograph on the right](cat-emboss-comparison.jpg)
+
+Emboss convolution emphasizes directional changes in intensity, creating a relief-like appearance. Fine textures, such as the cat's fur, become more prominent while the original colors are replaced by grayscale tones. The application supports both 3×3 and 5×5 emboss kernels.
+
+### Additional processing results
+
+| Edge detail | High-contrast black and white | Color inversion appearance |
+| :---: | :---: | :---: |
+| <img src="cat-edge-detail.jpg" alt="Edge-like detail in a processed cat image" width="270"> | <img src="kth-high-contrast.jpg" alt="High-contrast black-and-white KTH campus image" width="270"> | <img src="pixel-art-color-inversion.jpg" alt="Pixel art with inverted-looking colors" width="210"> |
+| Edges and fine textures stand out against darker regions. | Thresholding separates dark and light areas, yielding a binary-looking image. | A negative transformation reverses RGB channel intensities, producing complementary-looking colors. |
+
+The photos document the observed outputs, not controlled benchmarks. The exact filter indices, kernel sizes and order of operations used for each photograph were not recorded. The suggested sequences below are reproducible starting points for similar effects, not claims about the precise settings used in these photographs.
+
+### Expected output by operation
+
+| Operation | Expected visual result |
+| --- | --- |
+| Gaussian blur | Smooths local pixel variations and reduces fine detail. |
+| Sharpen | Accentuates edges and local detail. |
+| Grayscale emboss | Produces a gray, relief-like representation of directional intensity changes. |
+| Sobel edge detection | Highlights boundaries and strong intensity transitions. |
+| Negative | Reverses RGB channel intensities (255 minus the original value). |
+| Grayscale | Removes color while retaining intensity information. |
+| Threshold | Separates pixels into dark and light regions. |
+| Automatic contrast | Stretches the intensity range to improve contrast when the input permits it. |
+
+The output of each operation becomes the input to the next, so the selected order affects the final image. For example, grayscale → automatic contrast → threshold (9 → 11 → 10) is a starting point for high-contrast black-and-white results. The final image retains the input dimensions and is reconstructed on the host as `output.png`.
+
+Additional input images, an archived output and a synthetic grayscale reference are available in [examples/](examples/README.md).
 
 ## System architecture
 
@@ -138,6 +174,8 @@ dtekv-download output.rgb 0x03000000 "$IMAGE_SIZE"
 convert -size "${WIDTH}x${HEIGHT}" -depth 8 RGB:output.rgb output.png
 ```
 
+The expected result is a viewable PNG with the same width and height as the input, containing the accumulated effect of the selected filters. For a meaningful before-and-after comparison, retain the original PNG and open it alongside the generated `output.png`.
+
 ## Host-side tests
 
 The pure C filter functions can be checked on a computer without the DTEK-V board:
@@ -179,5 +217,7 @@ The firmware prints the following counters after each selected filter: cycles, r
 ## Academic context and attribution
 
 KTH Royal Institute of Technology — IS1200 Computer Hardware Engineering.
+
+The original mini-project was developed collaboratively by Ighor Halmenschlager and Raghav Vijay. Ighor focused on selecting and implementing image filters and developing useful filter combinations; Raghav implemented most of the main functions and buffer-management system. Both collaborated on design decisions and system testing.
 
 This repository contains course-provided platform code as well as project implementation code. See [COPYING](COPYING) for the existing copyright notices and redistribution terms. Original example images may have separate rights. The repository does not imply ownership of course-provided platform code or third-party image assets.

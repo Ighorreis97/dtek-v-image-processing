@@ -1,1 +1,1 @@
-# embedded-systems-projects
+# dtek-v-image-processing

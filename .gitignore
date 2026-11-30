@@ -1,0 +1,18 @@
+# Cross-compiled objects and build outputs
+*.o
+*.elf
+/main.bin
+/main.elf.txt
+
+# Generated host/board image data
+/png_header.bin
+/input.rgb
+/input.rg
+/output.rgb
+/output.png
+/0x03000000
+
+# Local test executable and editor/OS files
+/tests/filter_tests
+.DS_Store
+.vscode/

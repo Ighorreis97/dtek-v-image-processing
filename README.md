@@ -12,6 +12,12 @@ The application processes RGB images directly on the board, supports 12 selectab
 - **Performance instrumentation:** RISC-V control and status registers (CSRs) provide cycle counts, retired instructions, memory instructions, cache misses and pipeline stall statistics.
 - **Host-to-board image pipeline:** transfer raw RGB data to the board over JTAG, process it, and reconstruct a PNG on the host.
 
+## Filter demonstration
+
+![Expected grayscale transformation](examples/expected-grayscale.svg)
+
+This synthetic illustration shows the expected behavior of the grayscale algorithm, not a hardware capture. Existing input images and an archived output are available in [examples/](examples/README.md). The archived output's exact source image and filter sequence are not recorded.
+
 ## System architecture
 
 ```text
@@ -92,7 +98,7 @@ Make sure the relevant tool directories are available in your PATH.
 
 ```bash
 jtagconfig
-INPUT="char64.png"
+INPUT="examples/char64.png"
 
 WIDTH_HEX=$(xxd -p -s 16 -l 4 "$INPUT")
 HEIGHT_HEX=$(xxd -p -s 20 -l 4 "$INPUT")
@@ -101,7 +107,7 @@ HEIGHT=$((16#$HEIGHT_HEX))
 IMAGE_SIZE=$((WIDTH * HEIGHT * 3))
 ```
 
-Use a PNG image that fits in the board's image buffers. The current program checks the image byte count against the available input-buffer address range.
+Use a valid PNG image with positive dimensions and an RGB byte count no greater than 16,776,960 bytes (the distance between the input and output buffers). For 3×3 or 5×5 convolution filters, use images at least as large as the selected kernel. Use a fresh input upload for each independent run.
 
 ### 2. Build the application and prepare image data
 
@@ -111,7 +117,7 @@ head -c 24 "$INPUT" > png_header.bin
 convert "$INPUT" -alpha off -colorspace sRGB -depth 8 RGB:input.rgb
 ```
 
-Note: the existing Makefile's clean target removes root-level `*.txt`, `*.bin`, `*.elf` and `*.o` files, including the original `readme.txt`. This Markdown README is unaffected.
+The build creates `main.bin`, `main.elf` and a disassembly listing. Use `make clean` to remove build products without deleting the documentation, source files, images or platform library.
 
 ### 3. Upload and execute
 
@@ -132,6 +138,20 @@ dtekv-download output.rgb 0x03000000 "$IMAGE_SIZE"
 convert -size "${WIDTH}x${HEIGHT}" -depth 8 RGB:output.rgb output.png
 ```
 
+## Host-side tests
+
+The pure C filter functions can be checked on a computer without the DTEK-V board:
+
+```bash
+make host-test
+```
+
+This requires a native C compiler and the standard C math library. The test program checks negative, grayscale, 3×3 Gaussian blur and threshold against small deterministic RGB fixtures. These tests do not exercise board I/O, JTAG transfer, hardware counters or the complete firmware.
+
+## Performance analysis
+
+The firmware prints the following counters after each selected filter: cycles, retired instructions, memory instructions, instruction/data cache misses and stalls, data-hazard stalls and ALU stalls. To compare algorithms, use the same source image, run each filter independently, and record the counters. No benchmark results are claimed here without recorded board measurements.
+
 ## Source code overview
 
 | File | Responsibility |
@@ -142,7 +162,10 @@ convert -size "${WIDTH}x${HEIGHT}" -depth 8 RGB:output.rgb output.png
 | [dtekv-lib.c](dtekv-lib.c) / [dtekv-lib.h](dtekv-lib.h) | DTEK-V platform support |
 | [boot.S](boot.S) | Assembly startup code |
 | [dtekv-script.lds](dtekv-script.lds) | Linker script |
-| [Makefile](Makefile) | Cross-compilation and binary generation |
+| [Makefile](Makefile) | Cross-compilation, binary generation and host-side tests |
+| [tests/](tests/filter_tests.c) | Deterministic host-side filter checks |
+| [examples/](examples/README.md) | Input images, archived output and reference illustration |
+| [docs/](docs/original-workflow.txt) | Original project workflow (historical reference; use this README for current commands) |
 
 ## Engineering concepts demonstrated
 
@@ -157,4 +180,4 @@ convert -size "${WIDTH}x${HEIGHT}" -depth 8 RGB:output.rgb output.png
 
 KTH Royal Institute of Technology — IS1200 Computer Hardware Engineering.
 
-This repository contains course-provided platform code as well as project implementation code. See [COPYING](COPYING) for the existing copyright notices and redistribution terms.
+This repository contains course-provided platform code as well as project implementation code. See [COPYING](COPYING) for the existing copyright notices and redistribution terms. Original example images may have separate rights. The repository does not imply ownership of course-provided platform code or third-party image assets.

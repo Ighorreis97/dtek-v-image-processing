@@ -221,3 +221,7 @@ KTH Royal Institute of Technology — IS1200 Computer Hardware Engineering.
 The original mini-project was developed collaboratively by Ighor Halmenschlager and Raghav Vijay. Ighor focused on selecting and implementing image filters and developing useful filter combinations; Raghav implemented most of the main functions and buffer-management system. Both collaborated on design decisions and system testing.
 
 This repository contains course-provided platform code as well as project implementation code. See [COPYING](COPYING) for the existing copyright notices and redistribution terms. Original example images may have separate rights. The repository does not imply ownership of course-provided platform code or third-party image assets.
+
+## Mini-project report
+
+See the [technical report notes](docs/mini-project-report.md) for the original project objectives, implementation, verification and individual contributions.

@@ -1,5 +1,7 @@
 # DTEK-V Image Processing
 
+[Engineering portfolio](https://github.com/Ighorreis97) · Embedded systems · C · RISC-V
+
 A bare-metal image-processing application for the DTEK-V RISC-V development board, developed as part of the IS1200 Computer Hardware Engineering course at KTH Royal Institute of Technology.
 
 The application processes RGB images directly on the board, supports 12 selectable image filters, and reports hardware performance counters for each filter execution. Users interact with the application through physical switches, LEDs, a push button and seven-segment displays.

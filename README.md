@@ -220,7 +220,7 @@ The firmware prints the following counters after each selected filter: cycles, r
 
 KTH Royal Institute of Technology — IS1200 Computer Hardware Engineering.
 
-The original mini-project was developed collaboratively by Ighor Halmenschlager and Raghav Vijay. Ighor focused on selecting and implementing image filters and developing useful filter combinations; Raghav implemented most of the main functions and buffer-management system. Both collaborated on design decisions and system testing.
+This project was developed collaboratively by Ighor Halmenschlager and Raghav Vijay as part of the IS1200 Computer Hardware Engineering course at KTH Royal Institute of Technology.
 
 This repository contains course-provided platform code as well as project implementation code. See [COPYING](COPYING) for the existing copyright notices and redistribution terms. Original example images may have separate rights. The repository does not imply ownership of course-provided platform code or third-party image assets.
 

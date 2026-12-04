@@ -1,5 +1,7 @@
 # DTEK-V Image Processing
 
+[![Host filter tests](https://github.com/Ighorreis97/dtek-v-image-processing/actions/workflows/host-tests.yml/badge.svg)](https://github.com/Ighorreis97/dtek-v-image-processing/actions/workflows/host-tests.yml)
+
 [Engineering portfolio](https://github.com/Ighorreis97) · Embedded systems · C · RISC-V
 
 A bare-metal image-processing application for the DTEK-V RISC-V development board, developed as part of the IS1200 Computer Hardware Engineering course at KTH Royal Institute of Technology.

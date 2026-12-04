@@ -186,7 +186,7 @@ The pure C filter functions can be checked on a computer without the DTEK-V boar
 make host-test
 ```
 
-This requires a native C compiler and the standard C math library. The test program checks negative, grayscale, 3×3 Gaussian blur and threshold against small deterministic RGB fixtures. These tests do not exercise board I/O, JTAG transfer, hardware counters or the complete firmware.
+This requires a native C compiler and the standard C math library. The host regression suite checks all 12 selectable operations using small deterministic RGB fixtures, including both kernel sizes, clipping, border behavior and selected buffer-swapping behavior. [GitHub Actions](https://github.com/Ighorreis97/dtek-v-image-processing/actions) runs the suite in a normal native build and with AddressSanitizer and UndefinedBehaviorSanitizer. These are post-coursework, AI-assisted portfolio-maintenance tests; they do not exercise board I/O, JTAG transfer, hardware counters or the complete firmware.
 
 ## Performance analysis
 

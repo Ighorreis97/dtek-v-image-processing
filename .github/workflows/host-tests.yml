@@ -1,0 +1,18 @@
+name: Host filter tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run regression tests
+        run: make host-test HOST_CFLAGS="-std=c99 -Wall -Wextra -O2"
+      - name: Run with sanitizers
+        run: |
+          make clean
+          make host-test HOST_CFLAGS="-std=c99 -Wall -Wextra -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer"

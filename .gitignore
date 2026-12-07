@@ -10,9 +10,12 @@
 /input.rg
 /output.rgb
 /output.png
+/gallery.jpg
+/preview.jpg
 /0x03000000
 
 # Local test executable and editor/OS files
 /tests/filter_tests
+/host-demo/filter-gallery
 .DS_Store
 .vscode/

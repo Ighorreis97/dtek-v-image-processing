@@ -12,6 +12,12 @@ Built by [Ighor Halmenschlager Reis](https://github.com/Ighorreis97) and [Raghav
 
 Each operation starts with the same [close-up cat photo](examples/cat.png) from the project. Its fur and eye detail make the differences between blur, sharpening, emboss and edge detection visible. We compiled the [shared filter code](src/filters.c) for a computer and ran each operation once using the firmware's filter IDs and threshold value of 127.
 
+### Sobel edge detection on a portrait
+
+[![Original portrait beside the 3×3 Sobel result, with outlines around hair, clothing and the window frames](docs/images/portrait-sobel-comparison.jpg)](docs/images/portrait-sobel-comparison.jpg)
+
+The right panel shows the output of the native C build for switch value `3`. The filter picks out details in the hair, clothing and window frames.
+
 ## Output from the physical board
 
 | Grayscale emboss | Outline effect |

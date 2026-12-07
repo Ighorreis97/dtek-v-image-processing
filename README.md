@@ -8,9 +8,9 @@ Built by [Ighor Halmenschlager Reis](https://github.com/Ighorreis97) and [Raghav
 
 ## All 12 filters on one image
 
-[![Original Grace Hopper portrait and every filter output, labeled with the board switch value](docs/images/filter-gallery.jpg)](docs/images/filter-gallery.jpg)
+[![Close-up of a cat and all 12 filter outputs, labeled by board switch value](docs/images/filter-gallery.jpg)](docs/images/filter-gallery.jpg)
 
-Each panel starts with the same image. We compiled the [shared filter code](src/filters.c) for a computer and ran each operation once. The gallery uses the firmware's filter IDs and its threshold value of 127. The source image is [James S. Davis's U.S. Navy portrait of Grace Hopper](https://commons.wikimedia.org/wiki/File:Grace_Hopper.jpg), distributed as a public-domain sample by [Matplotlib](https://matplotlib.org/stable/gallery/images_contours_and_fields/image_demo.html).
+Each operation starts with the same [close-up cat photo](examples/cat.png) from the project. Its fur and eye detail make the differences between blur, sharpening, emboss and edge detection visible. We compiled the [shared filter code](src/filters.c) for a computer and ran each operation once using the firmware's filter IDs and threshold value of 127.
 
 ## Output from the physical board
 
@@ -28,7 +28,7 @@ Use a native C compiler, Make, Python 3 and Pillow. From the repository root, ru
 make host-test
 make host-demo
 python3 -m pip install 'Pillow>=11'
-python3 host-demo/make_gallery.py examples/grace-hopper.jpg gallery.jpg
+python3 host-demo/make_gallery.py examples/cat.png gallery.jpg
 ```
 
 Open `gallery.jpg` to see the rendered output. Substitute your own image to try the same operations. Use `--preview preview.jpg` to produce the four-panel preview. The [native runner](host-demo/gallery.c) starts each filter from a fresh copy of the input and hands its RGB output to the gallery script for layout.

@@ -39,8 +39,6 @@ Emboss convolution emphasizes directional changes in intensity, creating a relie
 | <img src="cat-edge-detail.jpg" alt="Edge-like detail in a processed cat image" width="270"> | <img src="kth-high-contrast.jpg" alt="High-contrast black-and-white KTH campus image" width="270"> | <img src="pixel-art-color-inversion.jpg" alt="Pixel art with inverted-looking colors" width="210"> |
 | Edges and fine textures stand out against darker regions. | Thresholding separates dark and light areas, yielding a binary-looking image. | A negative transformation reverses RGB channel intensities, producing complementary-looking colors. |
 
-The photos document the observed outputs, not controlled benchmarks. The exact filter indices, kernel sizes and order of operations used for each photograph were not recorded. The suggested sequences below are reproducible starting points for similar effects, not claims about the precise settings used in these photographs.
-
 ### Expected output by operation
 
 | Operation | Expected visual result |
@@ -222,7 +220,7 @@ The firmware prints the following counters after each selected filter: cycles, r
 
 KTH Royal Institute of Technology — IS1200 Computer Hardware Engineering.
 
-This project was developed collaboratively by Ighor Halmenschlager and Raghav Vijay as part of the IS1200 Computer Hardware Engineering course at KTH Royal Institute of Technology.
+This project was developed collaboratively by Ighor Halmenschlager and [@raghav-vjay](https://github.com/raghav-vjay) as part of the IS1200 Computer Hardware Engineering course at KTH Royal Institute of Technology.
 
 This repository contains course-provided platform code as well as project implementation code. See [COPYING](COPYING) for the existing copyright notices and redistribution terms. Original example images may have separate rights. The repository does not imply ownership of course-provided platform code or third-party image assets.
 

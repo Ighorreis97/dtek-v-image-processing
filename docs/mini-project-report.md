@@ -1,6 +1,6 @@
 # Embedded image-processing system — mini-project report notes
 
-Portfolio summary of the original two-page mini-project report, developed by Ighor Halmenschlager and Raghav Vijay for IS1200 at KTH.
+Portfolio summary of the original two-page mini-project report, developed by Ighor Halmenschlager and [@raghav-vjay](https://github.com/raghav-vjay) for IS1200 at KTH.
 
 ## Objective
 
@@ -18,7 +18,7 @@ The group report describes testing each operation on different images, both conv
 
 ## Contributions
 
-Ighor focused on selecting and implementing filters and exploring useful filter combinations. Raghav implemented most of the main functions and buffer-management system. The two collaborated on design decisions and testing.
+Ighor focused on selecting and implementing filters and exploring useful filter combinations. [@raghav-vjay](https://github.com/raghav-vjay) implemented most of the main functions and buffer-management system. The two collaborated on design decisions and testing.
 
 ## Reflection
 
